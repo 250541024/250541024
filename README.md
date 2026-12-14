@@ -3,6 +3,11 @@
   <img src="./assets/header.svg" width="100%" alt="Berkay Tatar: C#, .NET, OpenCV, ML.NET ile masaüstü uygulamalar, görüntü işleme, ağ programlama" />
 </p>
 
+<!-- Olay ufkuna bakan silüet -->
+<p align="center">
+  <img src="./assets/olay-ufku.gif" width="400" alt="Gece bir tepede ağaca yaslanmış biri, şehrin üstündeki karadeliğe bakıyor" />
+</p>
+
 <!-- Yazan animasyonlu satırlar -->
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=800&color=FFB347&center=true&vCenter=true&width=650&lines=C%23+ve+.NET+ile+masa%C3%BCst%C3%BC+uygulamalar;OpenCV+ve+ML.NET+ile+g%C3%B6r%C3%BCnt%C3%BC+i%C5%9Fleme;TCP%2FIP%2C+REST+API%2C+JSON;S%C3%BCrekli+%C3%B6%C4%9Freniyorum+%F0%9F%9A%80" alt="typing" />
