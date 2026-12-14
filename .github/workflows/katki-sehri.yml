@@ -1,0 +1,27 @@
+name: Katkı Şehri
+
+on:
+  schedule: # her gün 00:00 (İstanbul) == 21:00 UTC
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Şehri çiz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/katki_sehri.py --user "${{ github.repository_owner }}" --out city/katki-sehri.svg
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add city/katki-sehri.svg
+          if git commit -m "chore: katkı şehri güncellendi"; then
+            git push
+          fi

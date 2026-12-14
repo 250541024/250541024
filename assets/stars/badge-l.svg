@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50" role="img" aria-label="yıldızlar">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b2cff"/><stop offset="0.35" stop-color="#ff2e88"/><stop offset="0.7" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b2cff" stop-opacity="0.2"/><stop offset="0.18" stop-color="#ff2e88"/>
+      <stop offset="0.38" stop-color="#ff8a00"/><stop offset="0.5" stop-color="#fff4d6"/>
+      <stop offset="0.62" stop-color="#ff8a00"/><stop offset="0.82" stop-color="#ff2e88"/><stop offset="1" stop-color="#7b2cff" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="ringg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4d6"/><stop offset="0.3" stop-color="#ff8a00"/><stop offset="0.5" stop-color="#ff2e88" stop-opacity="0.5"/>
+      <stop offset="0.7" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+    <radialGradient id="bhglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.25" stop-color="#ff8a00" stop-opacity="0.55"/><stop offset="0.5" stop-color="#ff2e88" stop-opacity="0.3"/>
+      <stop offset="0.75" stop-color="#7b2cff" stop-opacity="0.15"/><stop offset="1" stop-color="#7b2cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="neon" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur30" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="blur6" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"><feGaussianBlur stdDeviation="7"/></filter>
+    <style>
+      .tw { animation: tw 3s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
+      .shoot { animation: shoot 7s linear infinite; opacity: 0; }
+      @keyframes shoot { 0% { transform: translate(0,0); opacity: 0 } 3% { opacity: 1 } 15% { transform: translate(var(--dx),var(--dy)); opacity: 0 } 100% { transform: translate(var(--dx),var(--dy)); opacity: 0 } }
+      .swirl { animation: swirl 2.5s linear infinite; }
+      .swirl2 { animation: swirl 4s linear infinite reverse; }
+      @keyframes swirl { to { stroke-dashoffset: -120 } }
+      .breath { animation: breath 4s ease-in-out infinite; }
+      .flow { animation: flow 6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: var(--L) } }
+      @keyframes breath { 0%,100% { opacity: .65 } 50% { opacity: 1 } }
+      text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; } .mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+    </style>
+  </defs>
+  <g fill="#f5e9ff">
+<circle cx="105" cy="19" r="1.2" opacity="0.55"/>
+<circle cx="104" cy="33" r="1" opacity="0.76"/>
+<circle cx="131" cy="26" r="0.6" opacity="0.60"/>
+<circle cx="183" cy="49" r="0.8" opacity="0.73"/>
+<circle cx="62" cy="50" r="0.6" opacity="0.80"/>
+<circle cx="63" cy="1" r="0.6" opacity="0.83"/>
+<circle cx="91" cy="9" r="1.2" opacity="0.46"/>
+<circle cx="143" cy="3" r="0.6" opacity="0.42"/>
+<circle cx="188" cy="19" r="1" opacity="0.76"/>
+<circle cx="88" cy="42" r="0.6" opacity="0.57"/>
+<circle cx="167" cy="33" r="0.8" opacity="0.87"/>
+<circle cx="13" cy="31" r="1" opacity="0.67"/>
+<circle cx="34" cy="39" r="0.6" opacity="0.60"/>
+<circle cx="92" cy="34" r="1" opacity="0.40"/>
+<circle cx="117" cy="25" r="1.2" opacity="0.47"/>
+<circle cx="53" cy="11" r="1.2" opacity="0.62"/>
+</g><g filter="url(#soft)">
+<circle class="tw" style="animation-delay:0.5s;animation-duration:2.4s" cx="34" cy="33" r="1.4" fill="#ffd166"/>
+<circle class="tw" style="animation-delay:0.4s;animation-duration:2.1s" cx="138" cy="23" r="1.6" fill="#ffffff"/>
+<circle class="tw" style="animation-delay:1.7s;animation-duration:2.1s" cx="117" cy="36" r="1.3" fill="#ff2e88"/>
+<circle class="tw" style="animation-delay:2.8s;animation-duration:3.0s" cx="51" cy="32" r="2.1" fill="#ff8a00"/>
+<circle class="tw" style="animation-delay:2.0s;animation-duration:4.0s" cx="112" cy="29" r="2.1" fill="#ff8a00"/>
+</g>
+  <path class="tw" style="animation-delay:1.2s" fill="#ffd166" filter="url(#soft)" d="M113 21 L115.52 27.48 L122 30 L115.52 32.52 L113 39 L110.48 32.52 L104 30 L110.48 27.48Z"/>
+  <g class="shoot" style="--dx:121px;--dy:27px;animation-delay:3.2s;animation-duration:9.7s"><line x1="132" y1="3" x2="172" y2="12" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/><circle cx="172" cy="12" r="2.2" fill="#ff8a00" filter="url(#soft)"/></g>
+</svg>
