@@ -32,8 +32,8 @@
 <h3><img src="./assets/headings/istatistikler.svg" width="100%" alt="İstatistikler" /></h3>
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=250541024&show_icons=true&bg_color=30,000000,1a0624&title_color=ffd166&icon_color=ff2e88&text_color=f5e9ff&ring_color=ff8a00&hide_border=true&count_private=true" alt="istatistikler" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=250541024&layout=compact&bg_color=30,000000,1a0624&title_color=ffd166&text_color=f5e9ff&hide_border=true" alt="en çok kullanılan diller" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=250541024&show_icons=true&card_width=450&hide=issues&line_height=32&bg_color=30,000000,1a0624&title_color=ffd166&icon_color=ff2e88&text_color=f5e9ff&ring_color=ff8a00&hide_border=true&count_private=true" alt="istatistikler" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=250541024&card_width=450&langs_count=3&bg_color=30,000000,1a0624&title_color=ffd166&text_color=f5e9ff&hide_border=true" alt="en çok kullanılan diller" />
 </p>
 
 <img src="./assets/stars/strip-1.svg" width="100%" alt="" />
