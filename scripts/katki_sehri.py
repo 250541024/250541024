@@ -2,7 +2,7 @@
 
 Her bina bir hafta: yüksekliği o haftanın katkısına göre artar, her yanan pencere bir katkıdır.
 Kullanım:
-  GITHUB_TOKEN=... python katki_sehri.py --user <kullanıcı> --out city/katki-sehri.svg
+  GITHUB_TOKEN=... python katki_sehri.py --user <kullanıcı> --out city/katki-sehri.svg --seri city/seri.svg
   python katki_sehri.py --json takvim.json --out katki-sehri.svg   (çevrimdışı deneme)
 Yalnızca Python standart kütüphanesini kullanır.
 """
@@ -27,7 +27,8 @@ R = 'filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="1600"'
 def fetch(user, token):
     req = urllib.request.Request("https://api.github.com/graphql",
                                  data=json.dumps({"query": QUERY, "variables": {"login": user}}).encode(),
-                                 headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"})
+                                 headers={"Authorization": f"bearer {token}", "Content-Type": "application/json",
+                                          "Time-Zone": "Europe/Istanbul"})  # günler Türkiye saatine göre
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -244,11 +245,61 @@ def city(cal, w=1200, h=440):
 """
 
 
+# --- seri kartı -----------------------------------------------------------------
+
+def streak(cal):
+    """Toplam katkı, güncel seri ve en uzun seri; şehirle aynı veriden çizilir."""
+    days = [(dt.date.fromisoformat(d["date"]), d["contributionCount"]) for wk in cal["weeks"] for d in wk["contributionDays"]]
+    runs, run = [], []
+    for d, c in days:
+        if c:
+            run.append(d)
+        elif run:
+            runs.append(run)
+            run = []
+    if run:
+        runs.append(run)
+    # bugün henüz katkı yoksa dün biten seri de sürüyor sayılır
+    current = runs[-1] if runs and (days[-1][0] - runs[-1][-1]).days <= 1 else []
+    longest = max(runs, key=len, default=[])
+
+    def gun(d):
+        return f"{d.day} {AYLAR_KISA[d.month - 1]}"
+
+    def aralik(r):
+        return "–" if not r else gun(r[0]) if len(r) == 1 else f"{gun(r[0])} – {gun(r[-1])}"
+
+    def panel(x, value, label, sub):
+        return (f'<text x="{x}" y="80" font-size="28" font-weight="700" fill="{MAGENTA}">{value}</text>'
+                f'<text x="{x}" y="114" font-size="14" fill="{TEXT}">{label}</text>'
+                f'<text x="{x}" y="144" font-size="12" fill="{SOFT}">{sub}</text>')
+
+    total = cal["totalContributions"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195" role="img" aria-label="Son bir yılda {total} katkı, güncel seri {len(current)} gün, en uzun seri {len(longest)} gün">
+  <defs>
+    <linearGradient id="bg" gradientTransform="rotate(30)"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#1a0624"/></linearGradient>
+    <mask id="gap"><rect width="495" height="195" fill="#fff"/><ellipse cx="247.5" cy="32" rx="13" ry="18" fill="#000"/></mask>
+    <style>text {{ font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; }}</style>
+  </defs>
+  <rect width="495" height="195" rx="4.5" fill="url(#bg)"/>
+  <path d="M165 28V170M330 28V170" stroke="{MAGENTA}" opacity="0.8"/>
+  {panel(82.5, total, "Toplam Katkı", "son bir yıl")}
+  {panel(412.5, len(longest), "En Uzun Seri", aralik(longest))}
+  <circle cx="247.5" cy="71" r="40" fill="none" stroke="{ORANGE}" stroke-width="5" mask="url(#gap)"/>
+  <path d="M249 19.5c.7 2.7.7 4.8.7 4.8 0 2.6-1.7 4.7-4.3 4.7-2.600 0-4.600-2.100-4.600-4.700l0-.5c-2.500 3-4 6.900-4 11.100 0 5.500 4.500 10 10 10s10-4.500 10-10c0-6.700-3.200-12.800-7.800-15.400zM246.500 41c-2.200 0-4-1.700-4-3.900 0-2 1.300-3.400 3.500-3.900 2.200-.4 4.500-1.500 5.800-3.200.5 1.600.7 3.300.7 5 0 3.300-2.700 6-6 6z" fill="{GOLD}"/>
+  <text x="247.5" y="81" font-size="28" font-weight="700" fill="{GOLD}">{len(current)}</text>
+  <text x="247.5" y="140" font-size="14" font-weight="700" fill="{ORANGE}">Güncel Seri</text>
+  <text x="247.5" y="164" font-size="12" fill="{SOFT}">{aralik(current)}</text>
+</svg>
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user")
     ap.add_argument("--json", help="önceden indirilmiş takvim (çevrimdışı deneme)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seri", help="seri kartının yazılacağı dosya")
     a = ap.parse_args()
     if a.json:
         data = json.loads(Path(a.json).read_text(encoding="utf-8"))
@@ -258,6 +309,9 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(city(calendar(data)), encoding="utf-8")
     print("yazıldı:", out)
+    if a.seri:
+        Path(a.seri).write_text(streak(calendar(data)), encoding="utf-8")
+        print("yazıldı:", a.seri)
 
 
 if __name__ == "__main__":

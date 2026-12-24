@@ -17,9 +17,8 @@
 <h3><img src="./assets/headings/hakkimda.svg" width="100%" alt="Hakkımda" /></h3>
 
 - 🎓 Üniversite öğrencisiyim.
-- 💻 Nesne Tabanlı Programlama (YMH 219) dersinde C# ve Windows Forms ile 9 masaüstü uygulaması geliştirdim.
 - 🔭 Görüntü işleme (OpenCV, ML.NET), ağ programlama (TCP/IP) ve web servisleriyle çalıştım.
-- 📫 Bana ulaşmak için: aşağıdaki e-posta adresi
+- 🎧 Şu an [Game Sound Maker](https://github.com/250541024/game-sound-maker) üzerinde çalışıyorum: oyun yapanlar için gerçekçi ses efektleri hazırlayan bir Claude Code skill'i.
 
 <h3><img src="./assets/headings/teknolojiler.svg" width="100%" alt="Teknolojiler" /></h3>
 
@@ -40,7 +39,7 @@
 
 <p align="center">
   <img src="./assets/stars/side-l.svg" height="195" alt="" />
-  <img height="195" src="https://streak-stats.demolab.com?user=250541024&background=30,000000,1A0624&ring=FF8A00&fire=FFD166&currStreakNum=FFD166&currStreakLabel=FF8A00&sideNums=FF2E88&sideLabels=F5E9FF&dates=D9C7F0&stroke=FF2E88&hide_border=true" alt="seri" />
+  <img height="195" src="./city/seri.svg" alt="Toplam katkı, güncel seri ve en uzun seri" />
   <img src="./assets/stars/side-r.svg" height="195" alt="" />
 </p>
 

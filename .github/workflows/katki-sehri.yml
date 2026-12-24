@@ -1,8 +1,8 @@
 name: Katkı Şehri
 
 on:
-  schedule: # her gün 00:00 (İstanbul) == 21:00 UTC
-    - cron: "0 21 * * *"
+  schedule: # saatte bir; sayılar değişmediyse commit atılmaz
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
       - name: Şehri çiz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/katki_sehri.py --user "${{ github.repository_owner }}" --out city/katki-sehri.svg
+        run: python3 scripts/katki_sehri.py --user "${{ github.repository_owner }}" --out city/katki-sehri.svg --seri city/seri.svg
       - name: Repo yörüngesini çiz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add city/katki-sehri.svg city/repo-yorungesi.svg
+          git add city/katki-sehri.svg city/seri.svg city/repo-yorungesi.svg
           if git commit -m "chore: katkı şehri ve repo yörüngesi güncellendi"; then
             git push
           fi
