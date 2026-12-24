@@ -1,11 +1,11 @@
 <!-- Üst banner -->
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Berkay Tatar: C#, .NET, OpenCV, ML.NET ile masaüstü uygulamalar, görüntü işleme, ağ programlama" />
+  <img src="./assets/header.svg" width="100%" alt="Berkay Tatar: C#, .NET, OpenCV, ML.NET, Python ile masaüstü uygulamalar, görüntü işleme, ağ programlama" />
 </p>
 
 <!-- Yazan animasyonlu satırlar -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=800&color=FFB347&center=true&vCenter=true&width=650&lines=C%23+ve+.NET+ile+masa%C3%BCst%C3%BC+uygulamalar;OpenCV+ve+ML.NET+ile+g%C3%B6r%C3%BCnt%C3%BC+i%C5%9Fleme;TCP%2FIP%2C+REST+API%2C+JSON;S%C3%BCrekli+%C3%B6%C4%9Freniyorum+%F0%9F%9A%80" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=800&color=FFB347&center=true&vCenter=true&width=650&lines=C%23+ve+.NET+ile+masa%C3%BCst%C3%BC+uygulamalar;OpenCV+ve+ML.NET+ile+g%C3%B6r%C3%BCnt%C3%BC+i%C5%9Fleme;TCP%2FIP%2C+REST+API%2C+JSON;Python+ile+oyun+ses+efektleri;Gemini+API+ile+yapay+zeka;S%C3%BCrekli+%C3%B6%C4%9Freniyorum+%F0%9F%9A%80" alt="typing" />
 </p>
 
 <p align="center">
@@ -17,21 +17,21 @@
 <h3><img src="./assets/headings/hakkimda.svg" width="100%" alt="Hakkımda" /></h3>
 
 - 🎓 Üniversite öğrencisiyim.
-- 🔭 Görüntü işleme (OpenCV, ML.NET), ağ programlama (TCP/IP) ve web servisleriyle çalıştım.
+- 🔭 Görüntü işleme (OpenCV, ML.NET), ağ programlama (TCP/IP), veritabanı (SQLite, EF Core) ve yapay zeka servisleriyle (Gemini API) çalıştım.
 - 🎧 Şu an [Game Sound Maker](https://github.com/250541024/game-sound-maker) üzerinde çalışıyorum: oyun yapanlar için gerçekçi ses efektleri hazırlayan bir Claude Code skill'i.
 
 <h3><img src="./assets/headings/teknolojiler.svg" width="100%" alt="Teknolojiler" /></h3>
 
 <p align="center">
-  <img src="./assets/stars/mini-l.svg" height="48" alt="" />
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,visualstudio,opencv,git,github&theme=dark" alt="teknolojiler" />
-  <img src="./assets/stars/mini-r.svg" height="48" alt="" />
+  <img src="./assets/stars/mini-l.svg" width="15%" align="middle" alt="" />
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,py,js,threejs,sqlite,opencv,visualstudio,git,github&theme=dark" width="64%" align="middle" alt="C#, .NET, Python, JavaScript, Three.js, SQLite, OpenCV, Visual Studio, Git, GitHub" />
+  <img src="./assets/stars/mini-r.svg" width="15%" align="middle" alt="" />
 </p>
 
 <h3><img src="./assets/headings/istatistikler.svg" width="100%" alt="İstatistikler" /></h3>
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=250541024&show_icons=true&card_width=450&hide=issues&line_height=32&bg_color=30,000000,1a0624&title_color=ffd166&icon_color=ff2e88&text_color=f5e9ff&ring_color=ff8a00&hide_border=true&count_private=true" alt="istatistikler" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=250541024&show_icons=true&card_width=450&hide=issues&line_height=32&cache_seconds=43200&bg_color=30,000000,1a0624&title_color=ffd166&icon_color=ff2e88&text_color=f5e9ff&ring_color=ff8a00&hide_border=true&count_private=true" alt="istatistikler" />
   <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=250541024&card_width=450&langs_count=3&bg_color=30,000000,1a0624&title_color=ffd166&text_color=f5e9ff&hide_border=true" alt="en çok kullanılan diller" />
 </p>
 
