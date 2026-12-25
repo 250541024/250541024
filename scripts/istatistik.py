@@ -38,7 +38,8 @@ def fetch(user, token):
     who = f"author:{user} is:public"
     body = json.dumps({"query": QUERY, "variables": {"login": user, "prs": f"{who} type:pr", "issues": f"{who} type:issue"}}).encode()
     req = urllib.request.Request("https://api.github.com/graphql", data=body,
-                                 headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"})
+                                 headers={"Authorization": f"bearer {token}", "Content-Type": "application/json",
+                                          "Time-Zone": "Europe/Istanbul"})  # günler Türkiye saatine göre
     with urllib.request.urlopen(req, timeout=30) as r:
         out = json.load(r)
     if out.get("errors"):
