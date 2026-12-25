@@ -21,11 +21,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/repo_sistemi.py --user "${{ github.repository_owner }}" --out city/repo-yorungesi.svg
+      - name: İstatistik kartlarını çiz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/istatistik.py --user "${{ github.repository_owner }}" --out city/istatistik.svg --diller city/diller.svg
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add city/katki-sehri.svg city/seri.svg city/repo-yorungesi.svg
+          git add city/katki-sehri.svg city/seri.svg city/repo-yorungesi.svg city/istatistik.svg city/diller.svg
           if git commit -m "chore: katkı şehri ve repo yörüngesi güncellendi"; then
             git push
           fi
